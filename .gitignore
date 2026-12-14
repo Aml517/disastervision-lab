@@ -1,0 +1,46 @@
+﻿# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Next.js build & caches
+.next/
+out/
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Environment files
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# Model checkpoints & weights (large binaries)
+*.pth
+*.pt
+*.onnx
+*.ckpt
+*.safetensors
+backend/checkpoints/*.pth
+backend/checkpoints/*.pt
+
+# Datasets & geospatial raw imagery
+datasets/
+xbd/
+data/raw/
+*.parquet
+*.tif
+*.tiff
+
+# Test, temporary, and generated output files
+.pytest_cache/
+coverage/
+*.log
+npm-debug.log*
+outputs/
+reports_output/
+.DS_Store
+Thumbs.db

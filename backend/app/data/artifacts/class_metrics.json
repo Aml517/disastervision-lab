@@ -1,0 +1,72 @@
+{
+  "provenance": {
+    "dataset_name": "xBD / xView2",
+    "dataset_split": "quick_experiment_dataframe",
+    "evaluated_samples": null,
+    "image_resolution": "128 \u00d7 128 (resized from 1024 \u00d7 1024)",
+    "model_checkpoint": "quick_unet.pth",
+    "experiment_id": "preliminary-quick-experiment-v1",
+    "generated_at": "2026-12-14T00:08:55+00:00",
+    "data_source_status": "verified_metadata_only",
+    "metric_definitions": {
+      "overall_miou": "Mean Intersection-over-Union averaged across all 5 classes (0: Background through 4: Destroyed).",
+      "damage_miou": "Mean Intersection-over-Union averaged across the 4 structural building classes (1: No Damage through 4: Destroyed), excluding Background.",
+      "mean_dice": "Mean Dice similarity coefficient (2*TP / (2*TP + FP + FN)) across evaluated classes.",
+      "pixel_accuracy": "Ratio of correctly classified pixels to total pixels; sensitive to severe background class dominance."
+    }
+  },
+  "available": false,
+  "reason": "Per-class IoU, Dice, Precision, and Recall require running a reproducible validation pass over real xBD targets.",
+  "classes": [
+    {
+      "id": 0,
+      "name": "Background",
+      "color_hex": "#475569",
+      "iou": null,
+      "dice": null,
+      "precision": null,
+      "recall": null,
+      "pixel_frequency": null
+    },
+    {
+      "id": 1,
+      "name": "No Damage",
+      "color_hex": "#14b8a6",
+      "iou": null,
+      "dice": null,
+      "precision": null,
+      "recall": null,
+      "pixel_frequency": null
+    },
+    {
+      "id": 2,
+      "name": "Minor Damage",
+      "color_hex": "#06b6d4",
+      "iou": null,
+      "dice": null,
+      "precision": null,
+      "recall": null,
+      "pixel_frequency": null
+    },
+    {
+      "id": 3,
+      "name": "Major Damage",
+      "color_hex": "#f59e0b",
+      "iou": null,
+      "dice": null,
+      "precision": null,
+      "recall": null,
+      "pixel_frequency": null
+    },
+    {
+      "id": 4,
+      "name": "Destroyed",
+      "color_hex": "#ef4444",
+      "iou": null,
+      "dice": null,
+      "precision": null,
+      "recall": null,
+      "pixel_frequency": null
+    }
+  ]
+}

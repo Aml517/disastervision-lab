@@ -1,0 +1,113 @@
+{
+  "provenance": {
+    "dataset_name": "xBD / xView2",
+    "dataset_split": "quick_experiment_dataframe",
+    "evaluated_samples": null,
+    "image_resolution": "128 \u00d7 128 (resized from 1024 \u00d7 1024)",
+    "model_checkpoint": "quick_unet.pth",
+    "experiment_id": "preliminary-quick-experiment-v1",
+    "generated_at": "2026-12-14T00:08:55+00:00",
+    "data_source_status": "verified_metadata_only",
+    "metric_definitions": {
+      "overall_miou": "Mean Intersection-over-Union averaged across all 5 classes (0: Background through 4: Destroyed).",
+      "damage_miou": "Mean Intersection-over-Union averaged across the 4 structural building classes (1: No Damage through 4: Destroyed), excluding Background.",
+      "mean_dice": "Mean Dice similarity coefficient (2*TP / (2*TP + FP + FN)) across evaluated classes.",
+      "pixel_accuracy": "Ratio of correctly classified pixels to total pixels; sensitive to severe background class dominance."
+    }
+  },
+  "is_preliminary": true,
+  "always_background_baseline_accuracy": 0.973,
+  "accuracy_paradox_note": "U-Net achieved 94.4% pixel accuracy while an always-background baseline achieved 97.3%, demonstrating that overall pixel accuracy is misleading under severe background dominance.",
+  "models": [
+    {
+      "id": "unet-resnet",
+      "name": "U-Net",
+      "display_name": "U-Net (ResNet encoder)",
+      "encoder": "ResNet-based encoder",
+      "architecture_family": "U-Net",
+      "parameters": 24436949,
+      "input_spec": "Post-disaster RGB image, 128 \u00d7 128, 0\u20131 tensor (no ImageNet normalization)",
+      "output_spec": "5 segmentation classes ([1, 5, 128, 128])",
+      "supports_pre_post_pair": false,
+      "checkpoint_filename": "quick_unet.pth",
+      "overall_miou": 0.2164,
+      "damage_miou": 0.0339,
+      "mean_dice": 0.243,
+      "pixel_accuracy": 0.944,
+      "inference_time_ms": null,
+      "evaluation_condition": "Preliminary quick experiment (128 \u00d7 128 RGB input)",
+      "limitations": [
+        "Experimental prototype \u2014 not operationally reliable.",
+        "Trained/tested at 128 \u00d7 128 downsampled resolution from 1024 \u00d7 1024 tiles.",
+        "Low Damage mIoU (0.0339) due to severe background dominance and class imbalance.",
+        "Accepts single post-disaster RGB image only; does not perform pre/post change detection."
+      ]
+    },
+    {
+      "id": "deeplabv3plus",
+      "name": "DeepLabV3+",
+      "display_name": "DeepLabV3+",
+      "encoder": "Experimental backbone",
+      "architecture_family": "DeepLabV3+",
+      "parameters": null,
+      "input_spec": "Post-disaster RGB image, 128 \u00d7 128",
+      "output_spec": "5 segmentation classes",
+      "supports_pre_post_pair": false,
+      "checkpoint_filename": null,
+      "overall_miou": 0.2134,
+      "damage_miou": 0.0318,
+      "mean_dice": 0.2391,
+      "pixel_accuracy": null,
+      "inference_time_ms": null,
+      "evaluation_condition": "Preliminary quick experiment (uncontrolled comparative run)",
+      "limitations": [
+        "Preliminary comparative experiment only; checkpoint not packaged for live inference.",
+        "Requires controlled validation parity before formal benchmarking."
+      ]
+    },
+    {
+      "id": "segformer-b0",
+      "name": "SegFormer-B0",
+      "display_name": "SegFormer-B0",
+      "encoder": "Mix Transformer (MiT-B0)",
+      "architecture_family": "SegFormer",
+      "parameters": null,
+      "input_spec": "Post-disaster RGB image, 128 \u00d7 128",
+      "output_spec": "5 segmentation classes",
+      "supports_pre_post_pair": false,
+      "checkpoint_filename": null,
+      "overall_miou": 0.2101,
+      "damage_miou": 0.0301,
+      "mean_dice": 0.2359,
+      "pixel_accuracy": null,
+      "inference_time_ms": null,
+      "evaluation_condition": "Preliminary quick experiment (uncontrolled comparative run)",
+      "limitations": [
+        "Preliminary comparative experiment only; checkpoint not packaged for live inference.",
+        "Requires controlled validation parity before formal benchmarking."
+      ]
+    },
+    {
+      "id": "siamese-unet",
+      "name": "Siamese U-Net",
+      "display_name": "Siamese U-Net",
+      "encoder": "Siamese dual-branch encoder",
+      "architecture_family": "Siamese U-Net",
+      "parameters": null,
+      "input_spec": "Pre-disaster + Post-disaster RGB image pair (future extension)",
+      "output_spec": "5 segmentation classes",
+      "supports_pre_post_pair": true,
+      "checkpoint_filename": null,
+      "overall_miou": 0.157,
+      "damage_miou": 0.0207,
+      "mean_dice": 0.1956,
+      "pixel_accuracy": null,
+      "inference_time_ms": null,
+      "evaluation_condition": "Preliminary quick experiment (uncontrolled comparative run)",
+      "limitations": [
+        "Preliminary comparative experiment only; paired-input checkpoint not mounted.",
+        "Lowest preliminary Damage mIoU (0.0207); requires further tuning and alignment checks."
+      ]
+    }
+  ]
+}
